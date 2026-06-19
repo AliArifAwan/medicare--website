@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare+ — Online Clinic Appointment Booking</title>
+  <meta name="description" content="Book appointments with top specialists. Modern online clinic booking system." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAVIGATION BAR
+══════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <div class="brand-logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect width="28" height="28" rx="8" fill="rgba(255,255,255,0.2)"/>
+        <path d="M14 6v16M6 14h16" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-name">MediCare<span class="brand-plus">+</span></span>
+      <span class="brand-tagline">Your Health, Our Priority</span>
+    </div>
+  </div>
+
+  <div class="nav-roles" id="navRoles">
+    <span class="role-label">View As</span>
+    <button class="role-btn active" data-role="patient" aria-pressed="true">
+      <span class="role-icon">👤</span><span>Patient</span>
+    </button>
+    <button class="role-btn" data-role="doctor" aria-pressed="false">
+      <span class="role-icon">🩺</span><span>Doctor</span>
+    </button>
+    <button class="role-btn" data-role="admin" aria-pressed="false">
+      <span class="role-icon">⚙️</span><span>Admin</span>
+    </button>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════ -->
+<main class="main-content">
+
+  <!-- ╔══════════════════════════
+       PATIENT VIEW
+  ══════════════════════════╗ -->
+  <section id="patient-view" class="view active" role="main" aria-label="Patient view">
+
+    <!-- Hero -->
+    <div class="hero patient-hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="hero-eyebrow">Trusted Healthcare, Online</span>
+          <h1>Book an Appointment<br /><span class="hero-accent">with Top Specialists</span></h1>
+          <p>Connect with our world-class doctors. Schedule, manage, and track your visits — all in one place.</p>
+        </div>
+        <div class="hero-chips">
+          <div class="stat-chip">
+            <strong id="stat-doctors">8</strong>
+            <span>Doctors</span>
+          </div>
+          <div class="stat-chip">
+            <strong id="stat-appointments">0</strong>
+            <span>Booked Today</span>
+          </div>
+          <div class="stat-chip">
+            <strong>4.8★</strong>
+            <span>Avg Rating</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="hero-circle-1"></div>
+        <div class="hero-circle-2"></div>
+        <div class="hero-pulse"></div>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-inner">
+        <div class="filter-group">
+          <label for="specializationFilter">Specialization</label>
+          <div class="select-wrapper">
+            <select id="specializationFilter" aria-label="Filter by specialization">
+              <option value="all">All Specializations</option>
+              <option value="Cardiologist">Cardiologist</option>
+              <option value="Dermatologist">Dermatologist</option>
+              <option value="Pediatrician">Pediatrician</option>
+              <option value="Neurologist">Neurologist</option>
+              <option value="Orthopedist">Orthopedist</option>
+              <option value="General Physician">General Physician</option>
+              <option value="Gynecologist">Gynecologist</option>
+              <option value="Psychiatrist">Psychiatrist</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label for="doctorSearch">Search Doctor</label>
+          <input type="search" id="doctorSearch" placeholder="Search by name or specialty…" aria-label="Search doctors" />
+        </div>
+        <div class="results-count" id="resultsCount" aria-live="polite">Showing 8 doctors</div>
+      </div>
+    </div>
+
+    <!-- Available Doctors -->
+    <div class="content-section">
+      <div class="section-header">
+        <h2>Available Doctors</h2>
+        <span class="section-subtitle">Click <strong>Book Appointment</strong> to get started</span>
+      </div>
+      <div class="doctors-grid" id="doctorsGrid" role="list" aria-label="Available doctors">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+
+    <!-- Appointment History -->
+    <div class="content-section" id="historySection">
+      <div class="section-header">
+        <h2>My Appointments</h2>
+        <span class="section-subtitle">Your upcoming and recent bookings</span>
+      </div>
+      <div class="appointments-list" id="patientAppointments" aria-label="Your appointments">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ╔══════════════════════════
+       DOCTOR VIEW
+  ══════════════════════════╗ -->
+  <section id="doctor-view" class="view" role="main" aria-label="Doctor dashboard">
+
+    <!-- Hero -->
+    <div class="hero doctor-hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="hero-eyebrow">Doctor Dashboard</span>
+          <h1>Welcome back, <span class="hero-accent" id="doctorHeroName">Doctor</span></h1>
+          <p>View your scheduled appointments, manage your calendar, and stay on top of your day.</p>
+        </div>
+        <div class="doctor-selector-wrap">
+          <label for="doctorViewSelector" class="selector-label">Viewing dashboard as:</label>
+          <div class="select-wrapper select-wrapper--light">
+            <select id="doctorViewSelector" aria-label="Select doctor to view dashboard for">
+              <!-- Populated by app.js -->
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doctor Info Card -->
+    <div class="content-section">
+      <div id="doctorInfoCard" class="doctor-info-card">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="content-section">
+      <div class="doctor-stats-row" id="doctorStatsRow">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+
+    <!-- Today's Schedule -->
+    <div class="content-section">
+      <div class="section-header">
+        <h2>Today's Schedule</h2>
+        <span class="section-subtitle" id="todayDateLabel"></span>
+      </div>
+      <div class="schedule-grid" id="doctorSchedule" aria-label="Today's appointments">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+
+    <!-- All Upcoming -->
+    <div class="content-section">
+      <div class="section-header">
+        <h2>All Upcoming Appointments</h2>
+        <span class="section-subtitle">Complete schedule overview</span>
+      </div>
+      <div class="schedule-grid" id="doctorAllAppointments" aria-label="All upcoming appointments">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ╔══════════════════════════
+       ADMIN VIEW
+  ══════════════════════════╗ -->
+  <section id="admin-view" class="view" role="main" aria-label="Admin control panel">
+
+    <!-- Hero -->
+    <div class="hero admin-hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="hero-eyebrow">System Administration</span>
+          <h1>Appointments<br /><span class="hero-accent">Control Panel</span></h1>
+          <p>Manage all clinic appointments system-wide. Approve, cancel, and monitor in real time.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="content-section">
+      <div class="admin-stats-grid" id="adminStats" aria-label="System statistics">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="content-section">
+      <div class="admin-controls">
+        <div class="filter-group">
+          <label for="adminStatusFilter">Status</label>
+          <div class="select-wrapper">
+            <select id="adminStatusFilter" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label for="adminDoctorFilter">Doctor</label>
+          <div class="select-wrapper">
+            <select id="adminDoctorFilter" aria-label="Filter by doctor">
+              <option value="all">All Doctors</option>
+              <!-- Populated by app.js -->
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-outline" onclick="App.refreshAll()" aria-label="Refresh data">
+          <span>↺</span> Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="content-section">
+      <div class="admin-table-container" role="region" aria-label="Appointments table" tabindex="0">
+        <table class="admin-table" id="adminTable" aria-live="polite">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Patient</th>
+              <th scope="col">Doctor</th>
+              <th scope="col">Specialization</th>
+              <th scope="col">Date</th>
+              <th scope="col">Time</th>
+              <th scope="col">Reason</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════
+     BOOKING MODAL
+══════════════════════════════════ -->
+<div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" tabindex="-1">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <h3 id="modalTitle">Book Appointment</h3>
+        <p id="modalSubtitle" class="modal-subtitle">Fill in your details below</p>
+      </div>
+      <button class="modal-close" id="closeModal" aria-label="Close booking modal">✕</button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Doctor Summary in Modal -->
+      <div class="modal-doctor-summary" id="modalDoctorSummary"></div>
+
+      <!-- Patient Details -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="form-section-num">1</span>
+          <h4>Patient Information</h4>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientName">Full Name <span class="req">*</span></label>
+            <input type="text" id="patientName" placeholder="Enter your full name" autocomplete="name" />
+          </div>
+          <div class="form-group form-group--sm">
+            <label for="patientAge">Age <span class="req">*</span></label>
+            <input type="number" id="patientAge" placeholder="e.g. 34" min="1" max="120" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientPhone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="patientPhone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="patientEmail">Email Address</label>
+            <input type="email" id="patientEmail" placeholder="you@example.com" autocomplete="email" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Appointment Details -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="form-section-num">2</span>
+          <h4>Appointment Details</h4>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="appointmentDate">Preferred Date <span class="req">*</span></label>
+            <input type="date" id="appointmentDate" />
+          </div>
+          <div class="form-group">
+            <label for="visitReason">Reason for Visit</label>
+            <div class="select-wrapper">
+              <select id="visitReason">
+                <option value="General Checkup">General Checkup</option>
+                <option value="Follow-up Visit">Follow-up Visit</option>
+                <option value="New Symptoms">New Symptoms</option>
+                <option value="Prescription Renewal">Prescription Renewal</option>
+                <option value="Test Results Review">Test Results Review</option>
+                <option value="Emergency Consultation">Emergency Consultation</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select Time Slot <span class="req">*</span></label>
+          <div class="slots-container" id="slotsGrid" role="group" aria-label="Available time slots">
+            <!-- Populated by app.js -->
+          </div>
+          <p class="slot-hint" id="slotHint">Choose a date above to see available slots</p>
+        </div>
+
+        <div class="form-group">
+          <label for="additionalNotes">Additional Notes</label>
+          <textarea id="additionalNotes" rows="3" placeholder="Describe your symptoms, recent tests, or any relevant medical history…"></textarea>
+        </div>
+      </div>
+
+    </div><!-- /modal-body -->
+
+    <div class="modal-footer">
+      <div class="booking-fee-display" id="bookingFeeDisplay"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelBookingBtn">Cancel</button>
+        <button class="btn btn-primary" id="confirmBookingBtn" aria-label="Confirm appointment booking">
+          Confirm Booking <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TOAST NOTIFICATIONS
+══════════════════════════════════ -->
+<div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">🏥</span>
+      <span><strong>MediCare+</strong> — Online Clinic Booking System</span>
+    </div>
+    <div class="footer-links">
+      <span>© 2024 MediCare+. For demonstration purposes only.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
